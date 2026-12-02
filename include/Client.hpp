@@ -10,7 +10,9 @@ using json = nlohmann::json;
 struct WorkspaceSignature {
  public:
   int id;
+  int address;
   std::string name;
+  std::string type;
 
   friend void from_json(const json& j, WorkspaceSignature& ws);
 };
@@ -20,6 +22,9 @@ class Client {
   std::string address;
   bool mapped;
   bool hidden;
+  bool visible;
+  bool acceptsInput;
+  std::array<int, 2> at;
   std::array<int, 2> size;
   WorkspaceSignature workspace;
   bool floating;
@@ -33,12 +38,14 @@ class Client {
   bool pinned;
   int fullscreen;
   int fullscreenClient;
-  bool overFullscreen;
-  std::string swallowing;
-  int focusHistory;
+  std::string fullscreenHandler;
+  bool allowedOverFullscreen;
   bool inhibitingIdle;
   std::string xdgTag;
   std::string xdgDescription;
+  std::string contentType;
+  bool tearingHint;
+  std::string stableId;
 
   friend void from_json(const json& j, Client& client);
 };

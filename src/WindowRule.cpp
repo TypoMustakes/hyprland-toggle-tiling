@@ -2,30 +2,33 @@
 #include "../include/WindowRule.hpp"
 
 std::string WindowRule::toString() {
-    std::string mode = this->tile ? "tile on" : "float on";
-    return "windowrule = " + mode + ", match:workspace " + std::to_string(this->workspaceID);
+	std::string state = this->tile ? "true" : "false";
+	return "hl.window_rule({ match = { workspace = \"" +
+	  std::to_string(this->workspaceID) +
+	  "\"}, tile = " + state +
+	  "})";
 }
 
 WindowRule WindowRule::parse(std::string ruleStr) {
-    WindowRule rule;
+	WindowRule rule;
 
-    // Remove spaces for easier parsing
-    ruleStr.erase(std::remove(ruleStr.begin(), ruleStr.end(), ' '), ruleStr.end());
+	// Remove spaces for easier parsing
+	ruleStr.erase(std::remove(ruleStr.begin(), ruleStr.end(), ' '), ruleStr.end());
 
-    // Find mode
-    auto modePos = ruleStr.find("windowrule=");
-    if (modePos != std::string::npos) {
-        auto commaPos = ruleStr.find(',', modePos);
-        std::string mode = ruleStr.substr(modePos + 11, commaPos - (modePos + 11));
-        rule.tile = (mode == "tileon");
-    }
+	// Find mode
+	auto modePos = ruleStr.find("windowrule=");
+	if (modePos != std::string::npos) {
+		auto commaPos = ruleStr.find(',', modePos);
+		std::string mode = ruleStr.substr(modePos + 11, commaPos - (modePos + 11));
+		rule.tile = (mode == "tileon");
+	}
 
-    // Find workspace
-    auto wsPos = ruleStr.find("match:workspace");
-    if (wsPos != std::string::npos) {
-        std::string wsStr = ruleStr.substr(wsPos + 15);
-        rule.workspaceID = std::stoi(wsStr);
-    }
+	// Find workspace
+	auto wsPos = ruleStr.find("match:workspace");
+	if (wsPos != std::string::npos) {
+		std::string wsStr = ruleStr.substr(wsPos + 15);
+		rule.workspaceID = std::stoi(wsStr);
+	}
 
-    return rule;
+	return rule;
 }

@@ -21,13 +21,13 @@ class HyprlandService {
 
     static bool isFloatingRulePresent(int);
     static bool isFloatingRulePresent(Workspace);
+    static bool isClientFloating(Client);
     static std::list<WindowRule> getWindowRules();
     static std::optional<WindowRule> findConflictingRule(WindowRule);
     static void setFloatingRule(bool);
     static void removeRule(WindowRule);
 
-    static void setClientFloating(Client);
-    static void setClientTiled(Client);
+    static void toggleClientFloating(Client);
 
     static void reload();
   public:
